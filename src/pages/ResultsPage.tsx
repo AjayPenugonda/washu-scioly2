@@ -6,11 +6,8 @@ import {
   FolderDown,
   Sparkles,
   ExternalLink,
-  BookOpen,
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  HelpCircle
+  Trophy,
+  ArrowRight
 } from 'lucide-react';
 
 interface ResultsPageProps {
@@ -47,6 +44,82 @@ export const ResultsPage: React.FC<ResultsPageProps> = ({ onNavigate }) => {
       {/* Main Results & Exams Hub */}
       <section style={{ paddingTop: '3rem', paddingBottom: '3rem' }}>
         <div className="container" style={{ maxWidth: '1040px' }}>
+          {/* 2026–2027 Season: December 5, 2026 Div B Final Results Banner */}
+          <div
+            className="card"
+            style={{
+              backgroundColor: '#ffffff',
+              border: '1.5px solid var(--washu-green-border)',
+              borderLeft: '6px solid var(--washu-green)',
+              borderRadius: '20px',
+              padding: '1.75rem 2rem',
+              marginBottom: '2rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '1.5rem'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', maxWidth: '520px' }}>
+              <div
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '12px',
+                  backgroundColor: 'var(--washu-green-subtle)',
+                  color: 'var(--washu-green)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}
+              >
+                <Trophy size={22} />
+              </div>
+              <div>
+                <div
+                  style={{
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    color: 'var(--washu-green)',
+                    letterSpacing: '0.06em',
+                    fontFamily: 'var(--font-heading)',
+                    marginBottom: '0.35rem'
+                  }}
+                >
+                  December 5, 2026 • 4th Annual Invitational
+                </div>
+                <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--slate-900)', marginBottom: '0.35rem' }}>
+                  Division B Final Tournament Results
+                </h2>
+                <p style={{ fontSize: '0.925rem', color: 'var(--slate-600)', lineHeight: 1.5, margin: 0 }}>
+                  Official final team rankings and event-by-event score matrix from the December 2026 WashU Division B Invitational.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={TOURNAMENT_INFO.divisionBResultsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-green"
+              style={{
+                padding: '0.85rem 1.5rem',
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                textAlign: 'center'
+              }}
+            >
+              <FileSpreadsheet size={18} />
+              <span>Final Tournament Results for Div B Invitational</span>
+              <ExternalLink size={15} />
+            </a>
+          </div>
+
           {/* Active Tournament Result Cards */}
           <div className="grid-2" style={{ marginBottom: '3rem' }}>
             {/* Division B Card */}
