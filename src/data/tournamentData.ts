@@ -7,6 +7,7 @@ export const TOURNAMENT_INFO = {
   contactEmail: 'scienceolympiad@gwrymca.org',
   registrationFormUrl: 'https://forms.gle/VnueDE7xWVhFMYi9A',
   tournamentPacketUrl: 'https://docs.google.com/document/d/1BVZc5nu6vgJ6xSO7Txz0Qvx7pEu-05f5_h-BNwSZ-lU/edit?usp=sharing',
+  divisionBResultsUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSRwqdjmom_8HtWJ_3me5hx0ISAEXuyuv_zPyuRPQ6_TjqKv931ZI1iCve9ZPR7CAqn2asJHKQc6BCr/pubhtml?gid=0&single=true',
   campusMapUrl: 'https://www.google.com/maps/d/edit?mid=1NUjNvEpC055NMOp9zP4bfqyXtdK0Sz8&usp=sharing',
   anonymousFeedbackUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSeC_69RpWqS87sWSK1jjyiagPihgrrEui3OsTrY7ZJLE9O-6Q/viewform?usp=header',
   dates: {

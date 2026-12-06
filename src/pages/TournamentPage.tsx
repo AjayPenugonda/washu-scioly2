@@ -5,6 +5,8 @@ import { CampusMapGuide } from '../components/CampusMapGuide';
 import { FAQS_DATA } from '../data/faqs';
 import {
   FileText,
+  FileSpreadsheet,
+  Trophy,
   MapPin,
   ExternalLink,
   ChevronDown,
@@ -53,9 +55,86 @@ export const TournamentPage: React.FC<TournamentPageProps> = ({ onNavigate }) =>
         </div>
       </section>
 
-      {/* Official Packet & Campus Map Cards */}
+      {/* Official Results, Packet & Campus Map Cards */}
       <section style={{ paddingBottom: '2.5rem' }}>
         <div className="container">
+          {/* Division B Final Results Banner Card */}
+          <div
+            className="card"
+            style={{
+              backgroundColor: '#ffffff',
+              border: '1.5px solid var(--washu-green-border)',
+              borderLeft: '6px solid var(--washu-green)',
+              borderRadius: '20px',
+              padding: '1.75rem 2rem',
+              marginBottom: '1.5rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '1.5rem'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', maxWidth: '640px' }}>
+              <div
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '12px',
+                  backgroundColor: 'var(--washu-green-subtle)',
+                  color: 'var(--washu-green)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}
+              >
+                <Trophy size={22} />
+              </div>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.35rem' }}>
+                  <span
+                    style={{
+                      fontSize: '0.75rem',
+                      fontWeight: 700,
+                      textTransform: 'uppercase',
+                      color: 'var(--washu-green)',
+                      letterSpacing: '0.06em',
+                      fontFamily: 'var(--font-heading)'
+                    }}
+                  >
+                    December 5, 2026 • Division B Invitational
+                  </span>
+                </div>
+                <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--slate-900)', marginBottom: '0.35rem' }}>
+                  Division B Final Tournament Results
+                </h3>
+                <p style={{ fontSize: '0.925rem', color: 'var(--slate-600)', lineHeight: 1.5, margin: 0 }}>
+                  View the official final team rankings and event-by-event scores from the 2026 WashU Division B Invitational.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={TOURNAMENT_INFO.divisionBResultsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-green"
+              style={{
+                padding: '0.85rem 1.5rem',
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                textAlign: 'center'
+              }}
+            >
+              <FileSpreadsheet size={18} />
+              <span>Final Tournament Results for Div B Invitational</span>
+              <ExternalLink size={15} />
+            </a>
+          </div>
+
           <div className="grid-2">
             {/* Packet Card */}
             <div
