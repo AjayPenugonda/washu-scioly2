@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, Calendar, Sparkles, MapPin, ExternalLink, Bookmark } from 'lucide-react';
-import { TOURNAMENT_INFO } from '../data/tournamentData';
+import { Clock, Calendar, Sparkles } from 'lucide-react';
 import { useToast } from './Toast';
 
 interface CountdownUnitProps {
@@ -55,26 +54,16 @@ const CountdownDigit: React.FC<CountdownUnitProps> = ({ label, value }) => {
   );
 };
 
+const DIVISION_C_TARGET = {
+  name: 'Division C (High School)',
+  dateString: '2027-02-06T08:00:00-06:00',
+  label: 'Saturday, Feb 6, 2027',
+  badge: '60 Teams Cap',
+  venue: 'Danforth Campus • St. Louis, MO'
+};
+
 export const CountdownTimer: React.FC = () => {
   const { showToast } = useToast();
-  const [activeTab, setActiveTab] = useState<'B' | 'C'>('B');
-
-  const targets = {
-    B: {
-      name: 'Division B (Middle School)',
-      dateString: '2026-12-05T08:00:00-06:00',
-      label: 'Saturday, Dec 5, 2026',
-      badge: '30 Teams Cap',
-      venue: 'Danforth Campus • St. Louis, MO'
-    },
-    C: {
-      name: 'Division C (High School)',
-      dateString: '2027-02-06T08:00:00-06:00',
-      label: 'Saturday, Feb 6, 2027',
-      badge: '60 Teams Cap',
-      venue: 'Danforth Campus • St. Louis, MO'
-    }
-  };
 
   const calculateTimeLeft = (targetDate: string) => {
     const diff = new Date(targetDate).getTime() - new Date().getTime();
@@ -90,25 +79,20 @@ export const CountdownTimer: React.FC = () => {
     };
   };
 
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft(targets[activeTab].dateString));
+  const [timeLeft, setTimeLeft] = useState(() => calculateTimeLeft(DIVISION_C_TARGET.dateString));
 
   useEffect(() => {
-    setTimeLeft(calculateTimeLeft(targets[activeTab].dateString));
+    setTimeLeft(calculateTimeLeft(DIVISION_C_TARGET.dateString));
     const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft(targets[activeTab].dateString));
+      setTimeLeft(calculateTimeLeft(DIVISION_C_TARGET.dateString));
     }, 1000);
     return () => clearInterval(timer);
-  }, [activeTab]);
+  }, []);
 
   const handleAddToCalendar = () => {
-    const current = targets[activeTab];
     const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-      `WashU Science Olympiad ${current.name}`
-    )}&dates=${
-      activeTab === 'B'
-        ? '20261205T140000Z/20261205T230000Z'
-        : '20270206T140000Z/20270206T230000Z'
-    }&details=${encodeURIComponent(
+      `WashU Science Olympiad ${DIVISION_C_TARGET.name}`
+    )}&dates=20270206T140000Z/20270206T230000Z&details=${encodeURIComponent(
       'WashU Science Olympiad In-Person Tournament at Washington University in St. Louis Danforth Campus. Info: https://www.washuscioly.com'
     )}&location=${encodeURIComponent('Washington University in St. Louis, St. Louis, MO')}`;
 
@@ -116,7 +100,7 @@ export const CountdownTimer: React.FC = () => {
     showToast({
       type: 'success',
       title: 'Calendar Event Opened',
-      description: `Saving ${current.name} (${current.label}) to your Google Calendar.`
+      description: `Saving ${DIVISION_C_TARGET.name} (${DIVISION_C_TARGET.label}) to your Google Calendar.`
     });
   };
 
@@ -147,7 +131,7 @@ export const CountdownTimer: React.FC = () => {
         }}
       />
 
-      {/* Header with Division Switcher */}
+      {/* Header */}
       <div
         style={{
           display: 'flex',
@@ -201,47 +185,24 @@ export const CountdownTimer: React.FC = () => {
               </span>
             </div>
             <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
-              {targets[activeTab].name} • {targets[activeTab].label}
+              {DIVISION_C_TARGET.name} • {DIVISION_C_TARGET.label}
             </div>
           </div>
         </div>
 
-        {/* Division Selector Tabs */}
         <div
           style={{
-            display: 'flex',
-            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-            padding: '4px',
-            borderRadius: '12px',
-            border: '1px solid rgba(255, 255, 255, 0.1)'
+            padding: '0.45rem 1.15rem',
+            borderRadius: '10px',
+            fontSize: '0.85rem',
+            fontWeight: 700,
+            fontFamily: 'var(--font-heading)',
+            color: '#ffffff',
+            backgroundColor: 'var(--washu-crimson)',
+            boxShadow: '0 2px 8px rgba(158, 27, 33, 0.4)'
           }}
         >
-          {(['B', 'C'] as const).map((div) => (
-            <button
-              key={div}
-              onClick={() => setActiveTab(div)}
-              style={{
-                padding: '0.45rem 1.15rem',
-                borderRadius: '8px',
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                fontFamily: 'var(--font-heading)',
-                color: activeTab === div ? '#ffffff' : '#94a3b8',
-                backgroundColor:
-                  activeTab === div
-                    ? 'var(--washu-crimson)'
-                    : 'transparent',
-                boxShadow:
-                  activeTab === div
-                    ? '0 2px 8px rgba(158, 27, 33, 0.4)'
-                    : 'none',
-                transition: 'all 0.18s ease',
-                cursor: 'pointer'
-              }}
-            >
-              {div === 'B' ? 'Division B (Dec 5)' : 'Division C (Feb 6)'}
-            </button>
-          ))}
+          Division C (Feb 6)
         </div>
       </div>
 
@@ -277,7 +238,7 @@ export const CountdownTimer: React.FC = () => {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: '#cbd5e1' }}>
           <Sparkles size={16} color="#fbbf24" />
-          <span>{targets[activeTab].venue}</span>
+          <span>{DIVISION_C_TARGET.venue}</span>
         </div>
 
         <button
